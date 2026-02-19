@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Market Pro</title>
+    <script src="https://unpkg.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+
+    <header class="main-header">
+        <div class="logo">
+            <i data-lucide="zap"></i>
+            <span>МОЙ<b>МАРКЕТ</b></span>
+        </div>
+        <div class="header-icons">
+            <i data-lucide="search"></i>
+            <i data-lucide="bell"></i>
+        </div>
+    </header>
+
+    <div class="categories-scroll">
+        <button class="cat-btn active" onclick="filterItems('all', this)">Все</button>
+        <button class="cat-btn" onclick="filterItems('phones', this)">Смартфоны</button>
+        <button class="cat-btn" onclick="filterItems('watches', this)">Часы</button>
+        <button class="cat-btn" onclick="filterItems('audio', this)">Аудио</button>
+    </div>
+
+    <div class="grid">
+        <!-- ТОВАР 1 -->
+        <div class="item" data-category="phones" onclick="openItem('iPhone 16 Pro', 124900)">
+            <div class="slider-wrapper">
+                <div class="sale-badge">-15%</div>
+                <div class="image-slider" onscroll="handleScroll(this)">
+                    <img src="https://img.freepik.com">
+                    <img src="https://img.freepik.com">
+                </div>
+                <div class="dots-container"><span class="dot active"></span><span class="dot"></span></div>
+            </div>
+            <div class="price-container">
+                <div class="price">124 900 ₽</div>
+                <div class="old-price">146 000 ₽</div>
+            </div>
+            <div class="name">Apple iPhone 16 Pro</div>
+        </div>
+
+        <!-- ТОВАР 2 -->
+        <div class="item" data-category="watches" onclick="openItem('Watch Ultra Z', 15900)">
+            <div class="slider-wrapper">
+                <div class="image-slider" onscroll="handleScroll(this)">
+                    <img src="https://img.freepik.com">
+                    <img src="https://img.freepik.com">
+                </div>
+                <div class="dots-container"><span class="dot active"></span><span class="dot"></span></div>
+            </div>
+            <div class="price">15 900 ₽</div>
+            <div class="name">Смарт-часы Ultra Z</div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal" onclick="this.style.display='none'">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2 id="m-name"></h2>
+            <h2 id="m-price" style="color:var(--green)"></h2>
+            <button class="btn add-btn" onclick="addToCart()">В корзину</button>
+        </div>
+    </div>
+
+    <div class="cart-page" id="cart-page">
+        <div class="cart-header">
+            <h1>Корзина</h1>
+            <button onclick="toggleCart(false)" class="close-cart"><i data-lucide="x"></i></button>
+        </div>
+        <div id="cart-list"></div>
+        
+        <div class="order-form">
+            <!-- БЛОК ПРОМОКОДА -->
+            <div class="promo-section">
+                <input type="text" id="promo-input" placeholder="Промокод (БОНУС)">
+                <button onclick="applyPromo()" class="promo-btn">OK</button>
+                <div id="promo-msg"></div>
+            </div>
+            
+            <input type="text" id="user-name" placeholder="Ваше имя">
+            <input type="text" id="user-address" placeholder="Адрес доставки">
+            <div class="total-line"><span>Итого:</span><span id="total-sum">0 ₽</span></div>
+            <button class="btn wa-btn" onclick="sendToWhatsApp()">Заказать в WhatsApp</button>
+        </div>
+    </div>
+
+    <div class="nav">
+        <div onclick="toggleCart(false)"><i data-lucide="home"></i></div>
+        <div class="cart-icon" onclick="toggleCart(true)">
+            <i data-lucide="shopping-cart"></i>
+            <span class="badge" id="badge">0</span>
+        </div>
+        <div><i data-lucide="user"></i></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

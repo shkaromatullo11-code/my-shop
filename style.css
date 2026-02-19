@@ -1,0 +1,59 @@
+:root {
+    --bg: #1c1c1e; --card: #2c2c2e; --input: #3a3a3c;
+    --text: #ffffff; --gray: #8e8e93; --green: #34c759; --blue: #007aff;
+}
+
+body { font-family: sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 100px; overflow-x: hidden; }
+
+/* Фикс кликов на ноутбуке */
+.main-header { display: flex; justify-content: space-between; padding: 15px 20px; background: var(--card); position: sticky; top: 0; z-index: 1000; }
+.logo b { color: var(--blue); }
+
+.categories-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 15px; position: relative; z-index: 1001; scrollbar-width: none; }
+.cat-btn { background: var(--card); border: 1px solid var(--input); color: var(--gray); padding: 8px 18px; border-radius: 20px; cursor: pointer; white-space: nowrap; z-index: 1002; }
+.cat-btn.active { background: var(--blue); color: white; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 10px; position: relative; z-index: 1; }
+.item { cursor: pointer; }
+.item.hidden { display: none; }
+
+.slider-wrapper { position: relative; border-radius: 15px; overflow: hidden; background: #fff; }
+.image-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.image-slider img { min-width: 100%; aspect-ratio: 1/1; object-fit: contain; }
+
+.dots-container { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; }
+.dot { width: 6px; height: 6px; background: rgba(0,0,0,0.2); border-radius: 50%; }
+.dot.active { background: var(--blue); width: 12px; border-radius: 4px; }
+
+.sale-badge { position: absolute; top: 8px; left: 8px; background: #ff3b30; color: white; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: bold; z-index: 10; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+.price-container { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+.price { font-size: 18px; font-weight: bold; color: var(--green); }
+.old-price { font-size: 12px; color: var(--gray); text-decoration: line-through; }
+.name { font-size: 12px; text-align: center; margin-top: 4px; opacity: 0.8; }
+
+/* Навигация */
+.nav { position: fixed; bottom: 0; width: 100%; background: var(--card); display: flex; justify-content: space-around; padding: 20px 0; border-top: 1px solid var(--input); z-index: 1000; }
+.nav i { width: 24px; height: 24px; stroke: var(--text); cursor: pointer; }
+.badge { position: absolute; top: -5px; right: -12px; background: #ff3b30; color: white; font-size: 10px; padding: 2px 6px; border-radius: 10px; display: none; }
+
+/* Корзина и Промокоды */
+.cart-page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); z-index: 2000; display: none; flex-direction: column; padding: 20px; box-sizing: border-box; overflow-y: auto; }
+.cart-item { display: flex; justify-content: space-between; background: var(--card); padding: 15px; border-radius: 12px; margin-bottom: 10px; align-items: center; }
+
+.promo-section { display: flex; flex-wrap: wrap; gap: 10px; background: var(--input); padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+.promo-btn { background: var(--blue); border: none; color: white; padding: 0 15px; border-radius: 10px; cursor: pointer; }
+#promo-msg { width: 100%; font-size: 12px; margin-top: 5px; }
+
+input { width: 100%; padding: 15px; background: var(--input); border: none; border-radius: 12px; color: white; margin-top: 10px; box-sizing: border-box; font-size: 15px; }
+.btn { width: 100%; padding: 16px; border-radius: 14px; border: none; font-weight: bold; cursor: pointer; color: white; font-size: 16px; }
+.add-btn { background: var(--blue); }
+.wa-btn { background: #25D366; margin-top: 15px; }
+
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; align-items: flex-end; z-index: 3000; }
+.modal-content { background: var(--card); width: 100%; padding: 30px; border-radius: 25px 25px 0 0; text-align: center; box-sizing: border-box; }
+
+#toast-container { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); z-index: 5000; pointer-events: none; }
+.toast { background: var(--blue); color: white; padding: 12px 25px; border-radius: 20px; margin-bottom: 10px; animation: slideIn 0.3s forwards; }
+@keyframes slideIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
